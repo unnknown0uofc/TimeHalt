@@ -1,0 +1,103 @@
+# TimeHalt by Unknown - https://unknownofc.com/
+#
+# /timehalt reload applies your changes.
+# Colors: &a, &l and so on, or hex like &#ffd86b
+# Write "none" to turn off a sound, a particle or the screen effect.
+
+ability:
+  # How long time stays slow, in seconds
+  duration-seconds: 5.0
+  cooldown-seconds: 30
+  # Speed of the world for the player who uses the ability. He always moves normally.
+  # 0.1 = ten times slower, 0.2 = five times slower, 0 = completely frozen
+  world-speed: 0.1
+  # Short charge-up before time slows down (20 ticks = 1 second)
+  windup-ticks: 5
+  # Slow down animals and monsters too.
+  # WARNING: if they vanish or overlap on your screen while time is slow, set this to false.
+  # They keep their normal speed then, players are still slowed down.
+  slow-mobs: true
+  # No damage from players, mobs and explosions while time is slow. Fire and falling still hurt.
+  caster-invulnerable: true
+  # Worlds where the ability is blocked, for example [spawn, lobby]
+  disabled-worlds: []
+
+# What your opponents see
+opponent-view:
+  # FLASHES: you flash across their screen every now and then while time is slow
+  # END:     you stand still, and everything you did happens at once when time is back
+  mode: FLASHES
+  # Seconds between two flashes
+  flash-every-seconds: 1.25
+  # If the opponent has moved on, the flash goes to where he really is and hits him there
+  follow-victim: true
+  # Flash when you break or place a block or open something, so it never happens on its own
+  flash-on-block-action: true
+  # Leave short-lived copies of you along the way
+  afterimages: true
+  trail-particle: electric_spark
+
+combat:
+  # Strength of the hits you land while time is slow, 1.0 = normal damage
+  damage-multiplier: 1.0
+  # Abilities of other plugins and scripts (lasers, beams...) hit players where you see them
+  other-plugins-hit-what-you-see: true
+
+projectiles:
+  # Your arrows hang in the air and fly off when time is back
+  hang-in-air: true
+
+effects:
+  # minecraft:invert, minecraft:creeper or minecraft:spider. Needs a 26.3 server or newer.
+  screen-effect: minecraft:invert
+  screen-effect-ticks: 8
+  windup-particles: true
+  # Wave of light the moment time slows down
+  shockwave: true
+  # A clock under your feet that only you can see
+  clock-on-the-ground: true
+  # Wider view while time is slow
+  camera: true
+  strike-particles: true
+  # "name volume pitch", one sound or a list
+  sounds:
+    start:
+      - minecraft:block.beacon.deactivate 1.0 0.5
+      - minecraft:entity.warden.sonic_charge 0.5 0.6
+      - minecraft:block.bell.resonate 0.8 0.5
+    clock: minecraft:block.note_block.hat 0.5 1.8
+    stored-hit: minecraft:entity.player.attack.strong 0.8 0.6
+    resume:
+      - minecraft:block.beacon.activate 1.0 1.4
+      - minecraft:block.glass.break 0.8 0.6
+    # Heard by everyone around you, all the others are only for you
+    flash: minecraft:item.trident.riptide_1 0.7 1.8
+
+# Right click to slow time down, right click again to bring it back early
+item:
+  enabled: true
+  material: CLOCK
+  name: "&#ffc24d&lTimeHalt"
+  lore:
+    - "&7Right click to slow down time"
+    - "&7Right click again to let it go"
+
+# Leave a message empty ("") to hide it
+messages:
+  stopped: "&6&lTime slows down"
+  resumed: "&7Time moves on"
+  # {bar} time left, {time} seconds left, {hits} hits that are waiting
+  hud: "&6⏳ {bar} &f{time}  &8|  &c⚔ {hits}"
+  cooldown: "&cReady in {time}s"
+  not-now: "&cYou can't do that right now"
+  in-vehicle: "&cLeave your vehicle first"
+  disabled-world: "&cTime can't be stopped in this world"
+  no-permission: "&cYou don't have permission to do that"
+  item-given: "&aGave the clock to {player}"
+  reloaded: "&aConfig reloaded"
+  players-only: "&cOnly players can do that"
+  unknown-player: "&cPlayer {player} is not online"
+  usage: |-
+    &6/timehalt &7- slow down time or bring it back
+    &6/timehalt give [player] &7- get the clock
+    &6/timehalt reload &7- reload the config

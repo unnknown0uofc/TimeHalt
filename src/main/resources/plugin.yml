@@ -1,0 +1,25 @@
+name: TimeHalt
+version: '${version}'
+main: com.unknownofc.timehalt.TimeHaltPlugin
+api-version: '26.1'
+description: Slow the world down to a crawl while your opponents notice nothing but a flash.
+author: Unknown
+website: https://unknownofc.com/
+depend: [packetevents]
+
+commands:
+  timehalt:
+    description: Stop time, get the clock or reload the config
+    usage: /<command> [give [player] | reload]
+    aliases: [halt, th]
+
+permissions:
+  timehalt.use:
+    description: Use the ability
+    default: op
+  timehalt.admin:
+    description: Give the clock to players and reload the config
+    default: op
+  timehalt.bypass-cooldown:
+    description: Use the ability without waiting
+    default: false
