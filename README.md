@@ -1,5 +1,10 @@
 # TimeHalt
 
+![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2%20%E2%80%93%2026.4-62B47A)
+![Platforms](https://img.shields.io/badge/platform-Paper%20%7C%20Velocity-blue)
+![Java](https://img.shields.io/badge/Java-21%2B-orange)
+![License](https://img.shields.io/badge/license-GPL--3.0-informational)
+
 Slow the whole world down for one player while everyone else keeps playing at full speed.
 
 You walk, fight and build normally in a world that is ten times slower. Your opponents see nothing but a flash.
