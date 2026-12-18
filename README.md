@@ -19,7 +19,7 @@ Official builds of TimeHalt are only published by unknown on these pages:
 |---|---|
 | [Modrinth](https://modrinth.com/plugin/timehalt) | Main download page |
 | [GitHub Releases](../../releases) | Every version with its changelog |
-| [unknownofc.com](https://unknownofc.com/) | The author's website |
+| [unknownofc.com](https://unknownofc.com/timehalt) | The author's website |
 
 Copies from any other site are not official. They may be changed or out of date.
 
