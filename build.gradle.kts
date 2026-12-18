@@ -6,14 +6,19 @@ group = "com.unknownofc"
 version = "1.0.0"
 
 repositories {
-    mavenCentral()
+    // also mirrors Maven Central, which often answers CI servers with "429 Too Many Requests"
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://repo.codemc.io/repository/maven-releases/")
+    maven("https://repo.codemc.io/repository/maven-releases/") {
+        content {
+            includeGroup("com.github.retrooper")
+        }
+    }
+    mavenCentral()
 }
 
 dependencies {
     // the oldest supported version, newer ones only add to it
-    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.1.2.build.74-stable")
     compileOnly("com.github.retrooper:packetevents-spigot:2.15.1")
     compileOnly("org.jetbrains:annotations:26.0.2")
 }
