@@ -20,6 +20,7 @@ Official builds of TimeHalt are only published by unknown on these pages:
 | [GitHub Releases](../../releases) | Every version with its changelog |
 | [unknownofc.com](https://unknownofc.com/timehalt) | The author's website |
 | [Spigotmc](https://www.spigotmc.org/resources/timehalt.141651/) |  Spigotmc download page |
+| [Hangar](https://hangar.papermc.io/Unknown/TimeHalt) | Hangar download page |
 | [Modrinth](https://modrinth.com/plugin/timehalt) | Modrinth download page (soon) |
 Copies from any other site are not official. They may be changed or out of date.
 
